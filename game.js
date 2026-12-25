@@ -19,7 +19,8 @@ const paintIc=()=>{$('bMus').innerHTML=ic(icons.mus+(sv.mus?'':slash));$('bVoice
 // ---------- voice ----------
 let vc;const findV=()=>{try{const v=speechSynthesis.getVoices();vc=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))}catch(e){}};
 if('speechSynthesis' in window){findV();speechSynthesis.addEventListener?.('voiceschanged',findV)}
-function speak(t){if(!sv.voice||!('speechSynthesis' in window)||!Snd.ready)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(vc)u.voice=vc;u.lang=vc?vc.lang:'en-IN';u.pitch=1.25;u.rate=.95;Snd.duck(1);u.onend=u.onerror=()=>Snd.duck(0);speechSynthesis.speak(u)}catch(e){}}
+let ears=false;
+function speak(t){if(ears||!sv.voice||!('speechSynthesis' in window)||!Snd.ready)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(vc)u.voice=vc;u.lang=vc?vc.lang:'en-IN';u.pitch=1.25;u.rate=.95;Snd.duck(1);u.onend=u.onerror=()=>Snd.duck(0);speechSynthesis.speak(u)}catch(e){}}
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}Snd.duck(0)};
 
 // ---------- recipes ----------
@@ -175,5 +176,7 @@ const beatL=()=>$('beat').textContent=sv.mus?'Stop the song':'Play the song';$('
 $('bg').innerHTML=room();$('ctr').innerHTML=counter();
 window.claude?.hot?.snapshot(()=>({scr,who,r:rec&&REC.indexOf(rec),si,st}));
 const boot=(d={})=>{if(d.who!=null)who=d.who;if(d.scr=='play'&&REC[d.r])start(REC[d.r],d.si,d.st);else show(['menu','band'].includes(d.scr)?d.scr:'home')};
+window.KG={speak,get scr(){return scr},get step(){return scr=='play'&&!busy&&cur?(rec.s[si]?.t||'serve'):null},get music(){return sv.mus},
+ listen(v){ears=v;if(v)hush();Snd.setOn(v?false:sv.mus);if(Snd.out)Snd.out.gain.value=v?.12:.75}};
 boot();if(window.claude?.hot?.ready)window.claude.hot.ready(d=>d?.scr&&boot(d));else if(window.claude?.hot?.data?.scr)boot(window.claude.hot.data);
 }

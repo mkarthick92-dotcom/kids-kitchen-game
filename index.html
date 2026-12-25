@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Niviksha &amp; Yugan's Kitchen</title>
-<meta name="claude:search" content="A colourful cooking game for young children, like a toy kitchen. Players pick an animal chef, then chop, mix, blend, roll, fry, bake and decorate dishes such as pizza, dosa, cake and burgers, and feed them to animal guests. Includes a free-play magic pot, a kitchen band with playable glasses and pots, original music, sound effects and spoken instructions.">
+<meta name="claude:search" content="A colourful cooking game for young children, like a toy kitchen. Players pick an animal chef, then chop, mix, blend, roll, fry, bake and decorate dishes such as pizza, dosa, cake and burgers, and feed them to animal guests. Includes a free-play magic pot, a kitchen band with playable glasses and pots, original music, sound effects, spoken instructions and tap-to-talk voice commands.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -88,6 +88,16 @@ footer{padding:0 0 14px;min-height:20px}.play footer{min-height:142px}
 @media(max-width:600px){#tray{gap:8px 6px;padding-inline:10px}#tray button.it{width:68px;font-size:13px;border-radius:18px}#tray .it svg{width:46px;height:46px}.ic{width:46px;height:46px;padding:10px}.big{font-size:20px;padding:10px 20px}#dots b{width:11px;height:11px}#dots{gap:5px}#bar{gap:6px}.play #bTune{display:none}#dots{padding:7px 8px}#tray button.it{letter-spacing:-.3px}}
 @media(max-height:480px){#app.play{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}#app.play header{grid-column:1/3}#app.play header{padding-top:6px}#app.play #say{font-size:16px;padding:4px 14px}#app.play #tray{flex-flow:column nowrap;overflow:hidden auto;height:100%;justify-content:safe center}#app.play #tray button.it{touch-action:pan-y;width:88px}footer{min-height:0;padding:0}#app.play footer{height:100%;min-height:0;overflow:hidden}h1{font-size:30px}.ic{width:44px;height:44px;padding:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+header{grid-area:1/1}#stage{grid-area:2/1}footer{grid-area:3/1}
+#mic{grid-area:2/1;align-self:end;justify-self:end;z-index:5;margin:0 14px 8px;width:72px;height:72px;border-radius:50%;padding:15px;background:var(--pink);box-shadow:0 6px 0 var(--pinkd);border:4px solid #fff;position:relative}
+#mic svg{display:block;width:100%;height:100%}#mic.live{background:#e0143c;animation:pulse .7s infinite}
+#heard{grid-area:2/1;align-self:end;justify-self:end;z-index:5;position:relative;margin:0 98px 20px 14px;max-width:min(420px,calc(100% - 112px));background:#fff;color:var(--ink);border-radius:22px;padding:8px 18px;font-size:19px;box-shadow:0 5px 0 #0003;pointer-events:none}
+#note{position:absolute;inset:0;z-index:7;background:#04625fd9;display:grid;place-items:center;padding:16px;overflow:auto}
+#note>div{background:#fff;border-radius:32px;padding:20px 24px 26px;max-width:460px;text-align:center}
+#note h2{margin:0 0 8px;font-size:28px;line-height:1.1}#note p{margin:0 0 18px;font-weight:500}
+#note nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}#note .big{font-size:20px;padding:10px 22px}
+@media(max-width:600px){#mic{width:62px;height:62px;padding:12px}#heard{margin-right:84px;max-width:calc(100% - 98px);font-size:17px}}
+@media(max-height:480px){#app.play footer{grid-area:2/2}}
 </style></head><body>
 <div id="app">
 <header><div id="bar"><button class="ic" id="bHome" aria-label="Back to recipes"></button><div id="dots" aria-hidden="true"></div><i></i><button class="ic" id="bWand" aria-label="Magic helper: finish this step"></button><button class="ic" id="bTune" aria-label="Change the song"></button><button class="ic" id="bMus" aria-label="Music on or off"></button><button class="ic" id="bVoice" aria-label="Voice on or off"></button></div>
@@ -96,7 +106,10 @@ footer{padding:0 0 14px;min-height:20px}.play footer{min-height:142px}
 <footer><div id="who"><p>Who is cooking today? Tap a chef to change the animal.</p><button class="big" data-w="0">Niviksha</button><button class="big y" data-w="1">Yugan</button><button class="big w" data-w="2">Both together</button></div><div id="tray" hidden></div></footer>
 <section id="menu" class="page" hidden><div class="top"><button class="ic" id="mBack" aria-label="Back to start"></button><h2>What shall we cook?</h2></div><div id="score"></div><div id="cards"></div></section>
 <section id="band" class="page" hidden><div class="top"><button class="ic" id="kBack" aria-label="Back to recipes"></button><h2>Kitchen band</h2><button class="big y" id="beat">Start the beat</button></div><div id="gl"></div><div id="pt"></div></section>
+<button id="mic" aria-label="Talk to the kitchen" aria-pressed="false" hidden><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-17" y="-46" width="34" height="58" rx="17" fill="#fff"/><path d="M-32-6A32 32 0 0 0 32-6M0 28L0 44M-18 45L18 45" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button>
+<div id="heard" role="status" hidden></div>
 <div id="win" hidden></div>
+<div id="note" role="dialog" aria-modal="true" aria-labelledby="noteT" hidden><div><h2 id="noteT">A quick note for grown-ups</h2><p>Your browser turns speech into text, and may send the audio to a company such as Google or Apple to do it. This game doesn't record or keep it. The microphone only listens after someone taps the button.</p><nav><button class="big" id="noteOk">OK, let's talk</button><button class="big w" id="noteNo">Not now</button></nav></div></div>
 </div>
-<script src="art.js"></script><script src="sound.js"></script><script src="game.js"></script>
+<script src="art.js"></script><script src="sound.js"></script><script src="game.js"></script><script src="voice.js"></script>
 </body></html>
