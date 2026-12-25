@@ -126,7 +126,7 @@ return `<g class="${o.cls||''}">`+P('M-76 220L-76 110Q-70 56 0 56Q70 56 76 110L7
 +two(s=>E(s*52,18,11,8,'#ff5c93','opacity=".45"'))
 +(k=='pig'?E(0,16,24,17,d)+two(s=>E(s*8,16,4,6,'#b81358')):k=='elephant'?L('M0 6Q-4 44 16 54',c,24)+L('M-10 24L10 22M-6 38L12 34','#6f9bc0',4):k=='frog'?'':E(0,14,9,6.5,'#3a1a2c'))
 +(m=='open'?E(k=='elephant'?-24:0,42,17,15,'#8a1538')+E(k=='elephant'?-24:0,49,10,6,'#ff6f8f'):L(k=='elephant'?'M-40 34Q-28 46-16 38':k=='frog'?'M-36 22Q0 54 36 22':'M-18 30Q-9 42 0 32Q9 42 18 30','#3a1a2c',5))
-+(o.hat?C(-40,-108,30,'#fff')+C(40,-108,30,'#fff')+C(0,-124,38,'#fff')+P('M-56-104L56-104L52-62Q0-76-52-62Z','#f4f1fa')+P('M-58-86Q0-100 58-86L56-56Q0-70-56-56Z',o.shirt)+`<text y="-70" text-anchor="middle" font-size="23" font-weight="800" fill="${o.tc||'#fff'}">${o.hat}</text>`:'')+'</g>'}
++(o.hat?C(-40,-108,30,'#fff')+C(40,-108,30,'#fff')+C(0,-124,38,'#fff')+P('M-56-104L56-104L52-62Q0-76-52-62Z','#f4f1fa')+P('M-58-86Q0-100 58-86L56-56Q0-70-56-56Z',o.shirt)+`<text y="-70" text-anchor="middle" font-size="${/[^\x00-\x7f]/.test(o.hat)?18:23}" font-weight="800" fill="${o.tc||'#fff'}">${o.hat}</text>`:'')+'</g>'}
 
 // Kitchen room
 function room(){
